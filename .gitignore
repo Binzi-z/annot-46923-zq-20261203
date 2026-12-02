@@ -1,0 +1,6 @@
+.env
+.env.*
+*.key
+*.exe
+*.test
+local-state/

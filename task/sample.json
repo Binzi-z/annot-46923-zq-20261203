@@ -1,0 +1,32 @@
+{
+  "initial": [
+    {
+      "id": "J-1",
+      "updatedAt": "2025-11-01T12:00:00Z",
+      "status": "open"
+    },
+    {
+      "id": "J-2",
+      "updatedAt": "2025-11-01T12:00:00Z",
+      "status": "open"
+    },
+    {
+      "id": "J-3",
+      "updatedAt": "2025-11-01T11:00:00Z",
+      "status": "open"
+    }
+  ],
+  "pageSize": 1,
+  "changes": [
+    {
+      "operation": "remove",
+      "id": "J-2"
+    },
+    {
+      "operation": "update",
+      "id": "J-3",
+      "status": "closed"
+    }
+  ],
+  "status": "open"
+}

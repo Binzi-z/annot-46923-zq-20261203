@@ -1,0 +1,13 @@
+{
+  "historyWindowVersions": 6,
+  "expected": "保留版本内可继续翻页，过期游标可区分",
+  "operations": [
+    "first_page",
+    "remove",
+    "recreate_same_id",
+    "restart",
+    "resume_cursor",
+    "compact",
+    "resume_expired_cursor"
+  ]
+}
