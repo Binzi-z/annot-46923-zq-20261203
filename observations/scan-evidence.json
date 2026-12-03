@@ -1,0 +1,221 @@
+{
+  "ok": true,
+  "generated_at": "2026-12-03T18:42:44Z",
+  "command": "go run ./cmd/observe -n 100000 -page-size 20 -rare 3 -seed 20261204",
+  "environment": {
+    "go_version": "go1.27.4",
+    "os": "windows",
+    "arch": "amd64",
+    "cpus": 56
+  },
+  "config": {
+    "tickets": 100000,
+    "page_size": 20,
+    "rare_count": 3,
+    "rare_status": "manual_review",
+    "seed": 20261204,
+    "base_timestamp_unix_milli": 1761998400000,
+    "retain_versions": 1000000,
+    "data_dir": "data\\observe-100k"
+  },
+  "seed": {
+    "created": 100000,
+    "seed_wall_ms": 916.1519999999999,
+    "committed_version": 100000,
+    "oldest_version": 1,
+    "live_tickets": 100000,
+    "physical_index_entries": 200000,
+    "commits_log_bytes": 24224448
+  },
+  "unfiltered_first_page": {
+    "label": "unfiltered_first_page",
+    "filter_status": "",
+    "page_size": 20,
+    "snapshot_version": 100000,
+    "returned": 20,
+    "entries_examined": 21,
+    "latency_ms": 0,
+    "first_id": "TK-0100000",
+    "last_id": "TK-0099981",
+    "ids": [
+      "TK-0100000",
+      "TK-0099999",
+      "TK-0099998",
+      "TK-0099997",
+      "TK-0099996",
+      "TK-0099995",
+      "TK-0099994",
+      "TK-0099993",
+      "TK-0099992",
+      "TK-0099991",
+      "TK-0099990",
+      "TK-0099989",
+      "TK-0099988",
+      "TK-0099987",
+      "TK-0099986",
+      "TK-0099985",
+      "TK-0099984",
+      "TK-0099983",
+      "TK-0099982",
+      "TK-0099981"
+    ]
+  },
+  "rare_status_page": {
+    "label": "rare_status_page",
+    "filter_status": "manual_review",
+    "page_size": 20,
+    "snapshot_version": 100000,
+    "returned": 3,
+    "entries_examined": 3,
+    "latency_ms": 0,
+    "first_id": "RARE-03",
+    "last_id": "RARE-01",
+    "ids": [
+      "RARE-03",
+      "RARE-02",
+      "RARE-01"
+    ]
+  },
+  "long_cursor_chain": {
+    "pages": 5000,
+    "total_tickets": 100000,
+    "total_entries_examined": 109998,
+    "max_entries_examined": 22,
+    "min_entries_examined": 21,
+    "avg_entries_examined": 21.9996,
+    "chain_wall_ms": 34.2613,
+    "per_page_csv_path": "observations\\chain-pages.csv",
+    "order_verified_desc_updated_then_id": true,
+    "scan_histogram": {
+      "21": 2,
+      "22": 4998
+    }
+  },
+  "restart_recheck": {
+    "reopened_version": 100000,
+    "unfiltered_first_page_after_restart": {
+      "label": "unfiltered_first_page_after_restart",
+      "filter_status": "",
+      "page_size": 20,
+      "snapshot_version": 100000,
+      "returned": 20,
+      "entries_examined": 21,
+      "latency_ms": 0,
+      "first_id": "TK-0100000",
+      "last_id": "TK-0099981",
+      "ids": [
+        "TK-0100000",
+        "TK-0099999",
+        "TK-0099998",
+        "TK-0099997",
+        "TK-0099996",
+        "TK-0099995",
+        "TK-0099994",
+        "TK-0099993",
+        "TK-0099992",
+        "TK-0099991",
+        "TK-0099990",
+        "TK-0099989",
+        "TK-0099988",
+        "TK-0099987",
+        "TK-0099986",
+        "TK-0099985",
+        "TK-0099984",
+        "TK-0099983",
+        "TK-0099982",
+        "TK-0099981"
+      ]
+    },
+    "rare_status_after_restart": {
+      "label": "rare_status_after_restart",
+      "filter_status": "manual_review",
+      "page_size": 20,
+      "snapshot_version": 100000,
+      "returned": 3,
+      "entries_examined": 3,
+      "latency_ms": 0,
+      "first_id": "RARE-03",
+      "last_id": "RARE-01",
+      "ids": [
+        "RARE-03",
+        "RARE-02",
+        "RARE-01"
+      ]
+    },
+    "same_unfiltered_first_page_ids": true,
+    "same_rare_ids": true,
+    "same_rare_scan_count": true
+  },
+  "assertions": [
+    {
+      "name": "seeded exactly N tickets",
+      "pass": true,
+      "detail": "live=100000 version=v100000 physical_index_entries=200000 commits.log=23.1 MiB seed_wall=916ms"
+    },
+    {
+      "name": "unfiltered first page returns page_size rows",
+      "pass": true,
+      "detail": "returned=20"
+    },
+    {
+      "name": "unfiltered first page scans ~page records (no table copy)",
+      "pass": true,
+      "detail": "entries_examined=21 (page_size=20)"
+    },
+    {
+      "name": "unfiltered first row is the newest ticket",
+      "pass": true,
+      "detail": "first_id=TK-0100000 want=TK-0100000"
+    },
+    {
+      "name": "rare status returns exactly the seeded rare tickets",
+      "pass": true,
+      "detail": "returned=3 ids=[RARE-03 RARE-02 RARE-01]"
+    },
+    {
+      "name": "rare status scan is bounded by the rare scope, not the table",
+      "pass": true,
+      "detail": "entries_examined=3 while table has 100000 tickets"
+    },
+    {
+      "name": "chain has the expected number of pages",
+      "pass": true,
+      "detail": "pages=5000 expected=5000"
+    },
+    {
+      "name": "chain covers every ticket exactly once",
+      "pass": true,
+      "detail": "covered=100000"
+    },
+    {
+      "name": "chain order matches updated_at DESC, id ASC for all 100k",
+      "pass": true,
+      "detail": "concatenated page ids equal the deterministic global order"
+    },
+    {
+      "name": "every chain page scans at most page_size+2 index records",
+      "pass": true,
+      "detail": "max_entries_examined=22 (page_size=20); histogram=map[21:2 22:4998]"
+    },
+    {
+      "name": "chain total scan work is linear (~N + pages)",
+      "pass": true,
+      "detail": "total_entries_examined=109998 for 100000 tickets over 5000 pages"
+    },
+    {
+      "name": "after restart version is recovered",
+      "pass": true,
+      "detail": "reopened version=v100000"
+    },
+    {
+      "name": "after restart unfiltered first page identical",
+      "pass": true,
+      "detail": "before=[TK-0100000 TK-0099999 TK-0099998 TK-0099997 TK-0099996 TK-0099995 TK-0099994 TK-0099993 TK-0099992 TK-0099991 TK-0099990 TK-0099989 TK-0099988 TK-0099987 TK-0099986 TK-0099985 TK-0099984 TK-0099983 TK-0099982 TK-0099981] after=[TK-0100000 TK-0099999 TK-0099998 TK-0099997 TK-0099996 TK-0099995 TK-0099994 TK-0099993 TK-0099992 TK-0099991 TK-0099990 TK-0099989 TK-0099988 TK-0099987 TK-0099986 TK-0099985 TK-0099984 TK-0099983 TK-0099982 TK-0099981]"
+    },
+    {
+      "name": "after restart rare page ids and scan count identical",
+      "pass": true,
+      "detail": "rare scanned before=3 after=3"
+    }
+  ]
+}

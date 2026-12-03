@@ -1,0 +1,121 @@
+﻿{
+  "ok": true,
+  "data_dir": "local-state/replay",
+  "window_versions": 6,
+  "steps": [
+    {
+      "name": "first_page",
+      "ok": true,
+      "detail": "status=\"open\" pageSize=1 snapshot=v3 first=[J-1] cursor=\"eyJzIjoxLCJ2IjozLCJzdCI6Im9wZW4iLCJwcyI6MSwic29y...\"",
+      "ids": [
+        "J-1"
+      ],
+      "scan_entries_examined": 2
+    },
+    {
+      "name": "remove",
+      "ok": true,
+      "detail": "removed J-2 (committed as a new logical version)",
+      "ids": [
+        "J-2"
+      ]
+    },
+    {
+      "name": "sample_update",
+      "ok": true,
+      "detail": "updated J-3 -\u003e status \"closed\" (UpdatedAt bumped; cross-status move)",
+      "ids": [
+        "J-3"
+      ]
+    },
+    {
+      "name": "recreate_same_id",
+      "ok": true,
+      "detail": "recreated J-2 at v6 with new customer/timestamp (old row must remain visible to v3 cursors)",
+      "ids": [
+        "J-2"
+      ]
+    },
+    {
+      "name": "restart",
+      "ok": true,
+      "detail": "reopened local-state/replay: version=v6 oldest=v1 live=3 index_entries=10"
+    },
+    {
+      "name": "resume_cursor",
+      "ok": true,
+      "detail": "old cursor chain at v3 returned [J-2 J-3]; max page scan=3",
+      "ids": [
+        "J-2",
+        "J-3"
+      ],
+      "scan_entries_examined": 3
+    },
+    {
+      "name": "compact",
+      "ok": true,
+      "detail": "watermark=v18 snapshot_tickets=15 retained_commits=5 reclaimed=17; stats oldest=v18 version=v23"
+    },
+    {
+      "name": "resume_expired_cursor",
+      "ok": true,
+      "detail": "expired cursor rejected with explicit error: ticket: cursor snapshot version is outside the retained window: cursor snapshot v3 was reclaimed; oldest retained v18 (window=6 committed versions)"
+    }
+  ],
+  "checks": [
+    "first page pinned to seed version",
+    "same cursor used twice returns identical page",
+    "update bumps UpdatedAt past the seeded timestamps",
+    "same-id recreate committed identically in engine and ref",
+    "restart recovered version v6 (ref v6)",
+    "frozen chain after remove/update/recreate/restart = [J-2 J-3], want [J-2 J-3] (J-2 must be the ORIGINAL row)",
+    "old snapshot reads original J-2 customer=\"初始客户-J-2\" (rebuilt row is \"重建客户-J2-NEW\")",
+    "current open view after changes = [J-2 J-1] (expect rebuilt J-2 first, J-1 present, J-3 gone to closed)",
+    "compaction watermark v18 advanced past old cursor v3 (window=6)",
+    "in-window cursor v23 chain survived compaction+restart (2 ids, max scan 4)",
+    "old cursor returns explicit CURSOR_EXPIRED error: ticket: cursor snapshot version is outside the retained window: cursor snapshot v3 was reclaimed; oldest retained v18 (window=6 committed versions)",
+    "reference oracle still serves v3 (J-2) while engine reports expiry"
+  ],
+  "failures": null,
+  "first_page_ids": [
+    "J-1"
+  ],
+  "resume_chain_ids": [
+    "J-2",
+    "J-3"
+  ],
+  "resume_scan_max": 3,
+  "current_open_ids": [
+    "J-2",
+    "J-1"
+  ],
+  "window_chain_ids": [
+    "TRAFFIC-004",
+    "J-2"
+  ],
+  "expired_cursor_error": "ticket: cursor snapshot version is outside the retained window: cursor snapshot v3 was reclaimed; oldest retained v18 (window=6 committed versions)",
+  "compact_info": {
+    "watermark": 18,
+    "reclaimed_versions": 17,
+    "snapshot_tickets": 15,
+    "retained_commits": 5
+  },
+  "stats_after": {
+    "version": 23,
+    "oldest_version": 18,
+    "retain_versions": 6,
+    "live_tickets": 19,
+    "index_entries": 40,
+    "data_dir": "local-state/replay"
+  }
+}
+
+=== replay OK: 8 steps, 12 checks, 0 failures ===
+  [PASS] first_page               status="open" pageSize=1 snapshot=v3 first=[J-1] cursor="eyJzIjoxLCJ2IjozLCJzdCI6Im9wZW4iLCJwcyI6MSwic29y..."
+  [PASS] remove                   removed J-2 (committed as a new logical version)
+  [PASS] sample_update            updated J-3 -> status "closed" (UpdatedAt bumped; cross-status move)
+  [PASS] recreate_same_id         recreated J-2 at v6 with new customer/timestamp (old row must remain visible to v3 cursors)
+  [PASS] restart                  reopened local-state/replay: version=v6 oldest=v1 live=3 index_entries=10
+  [PASS] resume_cursor            old cursor chain at v3 returned [J-2 J-3]; max page scan=3
+  [PASS] compact                  watermark=v18 snapshot_tickets=15 retained_commits=5 reclaimed=17; stats oldest=v18 version=v23
+  [PASS] resume_expired_cursor    expired cursor rejected with explicit error: ticket: cursor snapshot version is outside the retained window: cursor snapshot v3 was reclaimed; oldest retained v18 (window=6 committed versions)

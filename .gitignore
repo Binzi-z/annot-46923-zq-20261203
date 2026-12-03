@@ -4,3 +4,6 @@
 *.exe
 *.test
 local-state/
+data/
+.smoke/
+*.tmp
